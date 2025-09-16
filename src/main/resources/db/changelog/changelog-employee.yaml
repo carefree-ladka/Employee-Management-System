@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-employee-table
+      author: pawan
+      changes:
+        - createTable:
+            tableName: employee
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT AUTO_INCREMENT
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(100)
+              - column:
+                  name: salary
+                  type: DECIMAL(10,2)
+
+  - changeSet:
+      id: seed-employee-data
+      author: pawan
+      changes:
+        - loadData:
+            file: db/data/employee.csv
+            tableName: employee
+            separator: ","
+#      rollback:
+#        - dropTable:  # Rollback behavior: If this migration fails, or you explicitly run rollback, Liquibase will drop the employee table
+#            tableName: employee
+#        - delete: # Rollback behavior: Deletes the seeded rows from the employee table.
+#            tableName: employee
+#            where: "id in (1,2)"
+
+
